@@ -22,7 +22,7 @@ client.once('ready', () => {
 client.on("guildMemberAdd", async (member) => {
     // ⚠️ Ici tu mets la logique pour générer NOM + PRENOM
     // Exemple temporaire :
-    const nouveauPseudo = "NOM PRENOM";
+    const nouveauPseudo = "NOM PRENOM RP";
 
     try {
         await member.setNickname(nouveauPseudo);
