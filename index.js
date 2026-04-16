@@ -16,6 +16,25 @@ client.once('ready', () => {
   console.log(`Bot connecté en tant que ${client.user.tag}`);
 });
 
+/* -------------------------------------------
+   🔵 EVENT : Quand un membre rejoint le serveur
+-------------------------------------------- */
+client.on("guildMemberAdd", async (member) => {
+    // ⚠️ Ici tu mets la logique pour générer NOM + PRENOM
+    // Exemple temporaire :
+    const nouveauPseudo = "NOM PRENOM";
+
+    try {
+        await member.setNickname(nouveauPseudo);
+        console.log(`Pseudo changé pour ${member.user.tag}`);
+    } catch (err) {
+        console.error("Impossible de changer le pseudo :", err);
+    }
+});
+
+/* -------------------------------------------
+   🔵 API EXPRESS POUR TON INTRANET
+-------------------------------------------- */
 app.get('/roles/:userId', async (req, res) => {
   const userId = req.params.userId;
   const guild = client.guilds.cache.get(process.env.GUILD_ID);
